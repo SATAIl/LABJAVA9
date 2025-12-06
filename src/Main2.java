@@ -31,8 +31,6 @@ public class Main2 {
             t.setDaemon(true);
             t.start();
         }
-
-        // 3) main — читає 100 повідомлень
         for (int i = 0; i < 100; i++) {
             String out = buffer2.take();
             System.out.println(out);
