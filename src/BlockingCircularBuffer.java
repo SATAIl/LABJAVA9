@@ -10,7 +10,7 @@ public class BlockingCircularBuffer {
 
     public synchronized void put(String item) throws InterruptedException {
         while (count == buffer.length) {
-            wait(); // буфер повний
+            wait(); 
         }
         buffer[tail] = item;
         tail = (tail + 1) % buffer.length;
@@ -20,7 +20,7 @@ public class BlockingCircularBuffer {
 
     public synchronized String take() throws InterruptedException {
         while (count == 0) {
-            wait(); // буфер порожній
+            wait(); 
         }
         String item = buffer[head];
         head = (head + 1) % buffer.length;
